@@ -1,0 +1,11 @@
+Перевод .json -> HF (.jsonl):
+python C:/Diploma/stage_2/parsing/build_hf_dataset.py --input-type json --input-dir C:/Diploma/stage_2/kaggle_jsons --output-file C:/Diploma/stage_2/kaggle_jsons_out --min-messages 50 --max-gap-minutes 60 --tokenizer "Qwen/Qwen3-0.6B-Base" --chunk-size 512 --chunk-overlap 64 --bot-top-percent 10.0 --bot-ttr-threshold 0.15
+
+Перевод .htmls -> .json:
+python C:/Diploma/stage_2/parsing/html2kaggle.py --input-dir C:/Diploma/stage_2/telegram_dataset/ --output-file C:/Diploma/stage_2/json_from_html/
+
+Перевод telegram -> .html:
+python C:/Diploma/stage_2/parsing/html2dataset.py
+
+Перевод HF (.jsonl) -> train/test:
+python C:\Diploma\stage_2\parsing\split_personalized_dataset.py
